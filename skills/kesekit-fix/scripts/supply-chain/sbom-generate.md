@@ -40,10 +40,10 @@ cyclonedx-npm --package-lock-only --output-file sbom.json
 ```bash
 # CycloneDX Python
 pip install cyclonedx-bom
-cyclonedx-py requirements -i requirements.txt -o sbom.json --format json
+cyclonedx-py requirements requirements.txt -o sbom.json --of JSON
 
 # Poetry
-cyclonedx-py poetry -o sbom.json --format json
+cyclonedx-py poetry -o sbom.json --of JSON
 ```
 
 ### Java (Maven/Gradle)
@@ -60,7 +60,7 @@ gradle cyclonedxBom
 
 ```bash
 dotnet tool install --global CycloneDX
-dotnet CycloneDX <project>.csproj -o sbom.json -j
+dotnet CycloneDX <project>.csproj -o . -fn sbom.json -F Json
 ```
 
 ### Go
@@ -76,7 +76,8 @@ cyclonedx-gomod mod -json -output sbom.json
 
 ```bash
 # Validate CycloneDX format
-npm install -g @cyclonedx/cyclonedx-cli
+# macOS/Linux (Homebrew). Other systems: https://github.com/CycloneDX/cyclonedx-cli/releases
+brew install cyclonedx/cyclonedx/cyclonedx-cli
 cyclonedx validate --input-file sbom.json --input-format json
 
 # Check component count
